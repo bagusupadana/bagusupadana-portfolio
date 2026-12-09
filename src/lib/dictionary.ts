@@ -12,6 +12,7 @@ export const dictionary = {
     hero: {
       lead: "Multidisiplin",
       cta: "Lihat proyek",
+      cv: "Unduh CV",
     },
     section: {
       profileIdx: "",
@@ -39,7 +40,7 @@ export const dictionary = {
     contact: {
       cta: "Mari\nberkolaborasi →",
       email: "Email",
-      phone: "Telepon",
+      whatsapp: "WhatsApp",
       linkedin: "LinkedIn",
       github: "GitHub",
       instagram: "Instagram",
@@ -77,7 +78,7 @@ export const dictionary = {
     hero: {
       lead: "Multidisciplinary",
       cta: "See projects",
-      meta: "Web Development · Server Administration · UI/UX Design",
+      cv: "Download CV",
     },
     section: {
       profileIdx: "",
@@ -105,7 +106,7 @@ export const dictionary = {
     contact: {
       cta: "Let's\ncollaborate →",
       email: "Email",
-      phone: "Phone",
+      whatsapp: "WhatsApp",
       linkedin: "LinkedIn",
       github: "GitHub",
       instagram: "Instagram",

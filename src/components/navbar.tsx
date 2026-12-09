@@ -24,7 +24,8 @@ export function Navbar() {
         >
           {profile.name}
         </a>
-        <nav className="flex items-center gap-4 sm:gap-7">
+
+        <nav className="flex items-center gap-3 sm:gap-7">
           {links.map((link) => (
             <a
               key={link.href}
@@ -34,6 +35,32 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
+
+          
+<a
+  href="/cv.pdf"
+  download
+  className="group relative inline-flex items-center gap-3 overflow-hidden border border-line-strong bg-paper px-5 py-3 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink transition-all duration-300 hover:border-accent hover:bg-accent hover:text-white hover:-translate-y-1 hover:shadow-lg"
+>
+  <span className="flex items-center gap-2">
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M12 15V3" />
+    </svg>
+    Unduh CV
+  </span>
+</a>
+
           <div className="flex items-center gap-2">
             <LanguageToggle />
             <ThemeToggle />

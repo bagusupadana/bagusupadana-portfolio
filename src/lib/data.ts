@@ -49,7 +49,7 @@ export const profile = {
   } as LocalizedText,
   photo: "/images/profile.png",
   email: "gusdeupadana16@gmail.com",
-  phone: "+62 813-3916-5838",
+  whatsapp: "https://wa.me/6281339165838",
   linkedin: "https://linkedin.com/in/bagusupadana",
   github: "https://github.com/bagusupadana",
   instagram: "https://instagram.com/bagusupadana",
@@ -59,7 +59,7 @@ export const profile = {
 export const aboutFacts: LocalizedText[] = [
   { id: "Teknologi Informasi", en: "Information Technology" },
   { id: "Mahasiswa Aktif", en: "Active Student" },
-  { id: "ID / EN / FR", en: "ID / EN / FR" },
+  { id: "ID / EN / FR / CN", en: "ID / EN / FR / CN" },
   { id: "Berbasis di Bali", en: "Based in Bali" },
 ];
 
@@ -224,6 +224,7 @@ export const skillCategories: SkillCategory[] = [
       { name: { id: "Bahasa Indonesia", en: "Indonesian" }, level: { id: "native", en: "native" } },
       { name: { id: "Bahasa Inggris", en: "English" }, level: { id: "mahir", en: "advanced" } },
       { name: { id: "Bahasa Prancis", en: "French" }, level: { id: "dasar", en: "elementary" } },
+      { name: { id: "Bahasa Mandarin", en: "Mandarin" }, level: { id: "dasar", en: "elementary" } },
     ],
   },
 ];

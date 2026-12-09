@@ -8,7 +8,8 @@ import { ContactForm } from "@/components/contact-form";
 export function Contact() {
   const { lang, t } = useLanguage();
 
-  const links = [
+ 
+const links = [
   {
     id: "email",
     label: t.contact.email,
@@ -17,11 +18,11 @@ export function Contact() {
     show: true,
   },
   {
-    id: "phone",
-    label: t.contact.phone,
-    value: profile.phone,
-    href: `tel:${profile.phone.replace(/[^0-9+]/g, "")}`,
-    show: Boolean(profile.phone),
+    id: "whatsapp",
+    label: t.contact.whatsapp,
+    value: "wa.me/bagusupadana",
+    href: "https://wa.me/6281339165838",
+    show: true,
   },
   {
     id: "linkedin",

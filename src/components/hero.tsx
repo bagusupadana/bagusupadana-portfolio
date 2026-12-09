@@ -76,16 +76,6 @@ export function Hero() {
           <p className="mt-7 max-w-[54ch] text-[1.02rem] leading-relaxed text-graphite text-justify sm:mt-9 sm:text-[1.18rem]">
   {profile.bio[lang]}
 </p>
-
-          <div className="mt-9 flex flex-col items-start gap-3 border-t border-line pt-6 sm:mt-12">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-sm bg-ink px-5 py-3 font-mono text-[0.78rem] uppercase tracking-[0.06em] text-bg transition-all hover:bg-accent hover:-translate-y-0.5"
-            >
-              {t.hero.cta}
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
         </div>
 
         <Reveal>
