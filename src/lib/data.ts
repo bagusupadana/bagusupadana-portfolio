@@ -10,6 +10,9 @@ export type ProjectItem = {
   summary: LocalizedText;
   background: LocalizedText;
   goal: LocalizedText;
+  /** Job title on the project, e.g. "Back-End Developer". */
+  position: string;
+  /** What you did, in your own words. */
   role: LocalizedText;
   tools: string[];
   result: LocalizedText;
@@ -19,6 +22,8 @@ export type ProjectItem = {
 
 export type SkillCategory = {
   title: LocalizedText;
+  /** "list" shows a row with a level meter, "chips" shows compact tags. */
+  display?: "list" | "chips";
   items: { name: LocalizedText; level: LocalizedText }[];
 };
 
@@ -65,89 +70,89 @@ export const aboutFacts: LocalizedText[] = [
 
 export const projects: ProjectItem[] = [
   {
-  year: "2025",
-  category: { id: "Aplikasi Web", en: "Web Application" },
-  title: { id: "Book2Stay — Platform Booking Penginapan", 
-           en: "Book2Stay — Accommodation Booking Platform" },
-  summary: {
-    id: "Platform booking online untuk mempermudah pencarian dan pemesanan kamar penginapan.",
-    en: "An online booking platform that simplifies searching for and reserving accommodation.",
+    year: "2025",
+    category: { id: "Aplikasi Web", en: "Web Application" },
+    title: { id: "Book2Stay", en: "Book2Stay" },
+    summary: {
+      id: "Web untuk mencari kamar penginapan dan memesannya secara online.",
+      en: "A website where guests search for rooms and book them online.",
+    },
+    background: {
+      id: "Tugas mata kuliah Aplikasi Berbasis Platform. Banyak penginapan kecil masih mencatat booking secara manual, jadi pemilik dan tamu sama-sama repot.",
+      en: "A project for the Platform-Based Application course. Plenty of small guesthouses still take bookings by hand, which costs owners and guests time.",
+    },
+    goal: {
+      id: "Tamu bisa mencari kamar dan booking online. Pemilik bisa mengelola data kamar dari satu tempat.",
+      en: "Guests find a room and book it online. Owners manage their room data in one place.",
+    },
+    position: "Back-End Developer",
+    role: {
+      id: "Saya menulis logika sistem, mengelola data kamar dan reservasi, lalu menghubungkan front-end dengan database.",
+      en: "I wrote the system logic, handled room and reservation data, and connected the front-end to the database.",
+    },
+    tools: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    result: {
+      id: "Tamu bisa melihat info kamar dan memesan langsung dari web. Pemilik mengelola data penginapan tanpa catatan manual.",
+      en: "Guests check room details and book straight from the site. Owners manage their listings without paper records.",
+    },
+    image: "/images/projects/project-1.png",
   },
-  background: {
-    id: "Dibuat untuk memenuhi mata kuliah Aplikasi Berbasis Platform. Banyak usaha penginapan kecil masih melakukan proses booking secara manual, sehingga kurang efisien bagi pemilik maupun tamu.",
-    en: "Built for the Platform-Based Application course. Many small accommodation businesses still handle bookings manually, making the process inefficient for both owners and guests.",
-  },
-  goal: {
-    id: "Membangun aplikasi web yang mempermudah proses pencarian kamar, booking online, dan pengelolaan data penginapan.",
-    en: "Build a web application that simplifies room search, online booking, and accommodation data management.",
-  },
-  role: {
-    id: "Back-End Developer — bertanggung jawab pada logika sistem, pengelolaan data kamar dan reservasi, serta integrasi antara front-end dan database.",
-    en: "Back-End Developer — responsible for system logic, room and reservation data management, and integration between front-end and database.",
-  },
-  tools: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
-  result: {
-    id: "Aplikasi booking penginapan yang mudah digunakan untuk melihat informasi kamar, melakukan reservasi, dan mengelola data penginapan secara lebih efisien.",
-    en: "An easy-to-use accommodation booking app for viewing room information, making reservations, and managing stay data more efficiently.",
-  },
-  image: "/images/projects/project-1.png",
-},
   {
-  year: "2025",
-  category: { id: "Administrasi Server & Jaringan", en: "Server & Network Administration" },
-  title: { id: "BoreHouse — Sistem Manajemen Stok Barang", 
-           en: "BoreHouse — Stock Management System" },
-  summary: {
-    id: "Aplikasi manajemen inventaris berbasis web untuk mencatat stok barang secara digital.",
-    en: "A web-based inventory management app for digitally recording stock items.",
+    year: "2025",
+    category: { id: "Administrasi Server & Jaringan", en: "Server & Network Administration" },
+    title: { id: "BoreHouse", en: "BoreHouse" },
+    summary: {
+      id: "Aplikasi web untuk mencatat stok barang warung secara digital.",
+      en: "A web app that lets small shops record their stock digitally.",
+    },
+    background: {
+      id: "Tugas mata kuliah Integrasi & Pemeliharaan Sistem. Banyak warung masih mencatat stok di buku, sehingga hitungan sering salah dan stok susah dipantau.",
+      en: "A project for the Integration & System Maintenance course. Many small shops still track stock in a notebook, so counts go wrong and owners lose track.",
+    },
+    goal: {
+      id: "Pemilik warung bisa mengecek dan memperbarui stok dari komputer maupun HP.",
+      en: "Shop owners check and update their stock from a computer or a phone.",
+    },
+    position: "Network Engineer",
+    role: {
+      id: "Saya merancang arsitektur client-server, mengonfigurasi jaringan, dan menyiapkan akses cloud.",
+      en: "I designed the client-server setup, configured the network, and set up cloud access.",
+    },
+    tools: ["PHP", "MySQL", "Ubuntu Server", "Ngrok"],
+    result: {
+      id: "Pemilik bisa mengecek stok dari desktop atau HP, dan pencatatan jadi lebih cepat.",
+      en: "Owners check stock from a desktop or a phone, and recording it takes less time.",
+    },
+    image: "/images/projects/project-2.png",
   },
-  background: {
-    id: "Dibuat untuk memenuhi mata kuliah Integrasi & Pemeliharaan Sistem. Banyak warung masih mencatat stok barang secara manual, sehingga rawan kesalahan dan sulit dipantau.",
-    en: "Built for the Integration & System Maintenance course. Many small shops still record stock manually, which is error-prone and hard to monitor.",
-  },
-  goal: {
-    id: "Membangun sistem digital yang memudahkan pengelolaan stok barang dan dapat diakses dari desktop maupun smartphone.",
-    en: "Build a digital system that simplifies stock management and can be accessed from desktop or smartphone.",
-  },
-  role: {
-    id: "Network Engineer — merancang arsitektur client-server, mengonfigurasi jaringan, dan mengintegrasikan akses cloud.",
-    en: "Network Engineer — designed the client-server architecture, configured the network, and set up cloud access.",
-  },
-  tools: ["PHP", "MySQL", "Ubuntu Server", "Ngrok"],
-  result: {
-    id: "Aplikasi manajemen inventaris yang dapat diakses melalui desktop maupun smartphone, mempercepat dan mempermudah pengelolaan stok barang.",
-    en: "An inventory management app accessible from both desktop and smartphone, making stock management faster and easier.",
-  },
-  image: "/images/projects/project-2.png",
-},
   {
-  year: "2025",
-  category: { id: "UI/UX Design", en: "UI/UX Design" },
-  title: { id: "Sinar Catering Real Food — Aplikasi Nutrition Tracker", 
-           en: "Sinar Catering Real Food — Nutrition Tracker App" },
-  summary: {
-    id: "Case-based project berupa desain aplikasi untuk membantu user mengatur pola makan sehat dan memantau nutrisi harian.",
-    en: "A case-based project featuring an app design that helps users maintain a healthy diet and track daily nutrition.",
+    year: "2025",
+    category: { id: "UI/UX Design", en: "UI/UX Design" },
+    title: { id: "Sinar Catering Real Food", en: "Sinar Catering Real Food" },
+    summary: {
+      id: "Desain aplikasi untuk mengatur pola makan dan mencatat nutrisi harian, dibuat dari studi kasus.",
+      en: "An app design for planning healthy meals and logging daily nutrition, based on a case study.",
+    },
+    background: {
+      id: "Tugas mata kuliah Kewirausahaan Teknologi. Banyak orang susah makan teratur dan tidak tahu berapa nutrisi yang dibutuhkan tubuhnya.",
+      en: "A project for the Technology Entrepreneurship course. A lot of people struggle to eat on a schedule and don't know how much nutrition their body needs.",
+    },
+    goal: {
+      id: "Pengguna bisa mengatur menu sehat dan melihat asupan nutrisi hariannya dalam sekali lihat.",
+      en: "Users plan healthy meals and see their daily intake at a glance.",
+    },
+    position: "UI/UX Designer",
+    role: {
+      id: "Saya mengerjakan analisis kebutuhan, desain antarmuka, prototype, dan evaluasi desain terhadap kebutuhan pengguna.",
+      en: "I did the needs analysis, interface design, and prototype, then reviewed the design against user needs.",
+    },
+    tools: ["Canva", "Coolors", "Fontpair", "Freepik"],
+    result: {
+      id: "Desain aplikasi yang membantu pengguna memantau dan mengatur pola makan sehari-hari.",
+      en: "An app design that helps users track and plan what they eat each day.",
+    },
+    image: "/images/projects/project-3.png",
   },
-  background: {
-    id: "Dibuat untuk memenuhi mata kuliah Kewirausahaan Teknologi. Masih banyak orang kesulitan menjaga pola makan yang teratur dan kurang memahami kebutuhan nutrisi tubuh.",
-    en: "Built for the Technology Entrepreneurship course. Many people still struggle to maintain a regular diet and lack understanding of their body's nutritional needs.",
-  },
-  goal: {
-    id: "Merancang desain aplikasi yang membantu user mengatur pola makan sehat serta memantau asupan nutrisi harian secara mudah dan informatif.",
-    en: "Design an application that helps users maintain a healthy diet and easily track their daily nutritional intake.",
-  },
-  role: {
-    id: "UI/UX Designer — melakukan analisis kebutuhan, desain UI/UX, pembuatan prototype, hingga evaluasi desain agar sesuai kebutuhan user.",
-    en: "UI/UX Designer — conducted needs analysis, UI/UX design, prototyping, and design evaluation to match user needs.",
-  },
-  tools: ["Canva", "Coolors", "Fontpair", "Freepik"],
-  result: {
-    id: "Desain aplikasi yang user-friendly, informatif, dan memudahkan user dalam memantau serta mengatur pola makan sehari-hari.",
-    en: "A user-friendly, informative app design that makes it easy for users to monitor and manage their daily eating habits.",
-  },
-  image: "/images/projects/project-3.png",
-},
 ];
 
 export const skillCategories: SkillCategory[] = [
@@ -180,6 +185,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: { id: "Bahasa Pemrograman", en: "Programming Languages" },
+    display: "chips",
     items: [
       { name: { id: "PHP", en: "PHP" }, level: { id: "mahir", en: "strong" } },
       { name: { id: "HTML", en: "HTML" }, level: { id: "mahir", en: "strong" } },
@@ -195,6 +201,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: { id: "Software / Tools", en: "Software / Tools" },
+    display: "chips",
     items: [
     { name: { id: "Visual Studio Code", en: "Visual Studio Code" }, level: { id: "harian", en: "daily" } },
     { name: { id: "Git & GitHub", en: "Git & GitHub" }, level: { id: "harian", en: "daily" } },
@@ -223,8 +230,8 @@ export const skillCategories: SkillCategory[] = [
     items: [
       { name: { id: "Bahasa Indonesia", en: "Indonesian" }, level: { id: "native", en: "native" } },
       { name: { id: "Bahasa Inggris", en: "English" }, level: { id: "mahir", en: "advanced" } },
-      { name: { id: "Bahasa Prancis", en: "French" }, level: { id: "dasar", en: "elementary" } },
-      { name: { id: "Bahasa Mandarin", en: "Mandarin" }, level: { id: "dasar", en: "elementary" } },
+      { name: { id: "Bahasa Prancis", en: "French" }, level: { id: "dasar", en: "basic" } },
+      { name: { id: "Bahasa Mandarin", en: "Mandarin" }, level: { id: "dasar", en: "basic" } },
     ],
   },
 ];

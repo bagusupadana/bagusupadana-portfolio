@@ -25,6 +25,14 @@ export const dictionary = {
       aboutTitle: "Tujuan Karier",
       contactIdx: "",
       contactTitle: "Hubungi Saya",
+      projectsSubtitle: "Proyek kuliah tahun 2025. Buka kartunya untuk melihat peran saya dan hasilnya.",
+      skillsSubtitle: "Urut dari yang paling saya kuasai.",
+    },
+    skillLevel: {
+      strong: "Mahir",
+      intermediate: "Menengah",
+      basic: "Dasar",
+      count: "keterampilan",
     },
     project: {
       background: "Latar Belakang",
@@ -36,6 +44,8 @@ export const dictionary = {
       close: "Tutup",
       visitProject: "Kunjungi proyek",
       overview: "Ringkasan",
+      prev: "Sebelumnya",
+      next: "Berikutnya",
     },
     contact: {
       cta: "Mari\nberkolaborasi →",
@@ -91,6 +101,14 @@ export const dictionary = {
       aboutTitle: "Career Goal",
       contactIdx: "",
       contactTitle: "Get in Touch",
+      projectsSubtitle: "Coursework projects from 2025. Open a card to see my role and the outcome.",
+      skillsSubtitle: "Strongest first.",
+    },
+    skillLevel: {
+      strong: "Advanced",
+      intermediate: "Intermediate",
+      basic: "Basic",
+      count: "skills",
     },
     project: {
       background: "Background",
@@ -102,6 +120,8 @@ export const dictionary = {
       close: "Close",
       visitProject: "Visit project",
       overview: "Overview",
+      prev: "Previous",
+      next: "Next",
     },
     contact: {
       cta: "Let's\ncollaborate →",
