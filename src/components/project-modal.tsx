@@ -145,7 +145,7 @@ export function ProjectModal({
                   <span className="rounded-full bg-paper px-3 py-1 font-label text-[0.72rem] font-semibold text-ink shadow-sm transition-colors duration-300">
                     {shown.category[lang]}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 font-label text-[0.72rem] font-semibold text-white backdrop-blur-md">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1 font-label text-[0.72rem] font-semibold text-ink shadow-sm transition-colors duration-300">
                     <Calendar size={12} />
                     {shown.year}
                   </span>
