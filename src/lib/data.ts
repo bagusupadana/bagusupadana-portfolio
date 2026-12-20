@@ -21,6 +21,7 @@ export type ProjectItem = {
 export type SkillCategory = {
   title: LocalizedText;
   display?: "list" | "chips";
+  wide?: boolean;
   items: { name: LocalizedText; level: LocalizedText }[];
 };
 
@@ -197,8 +198,18 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
+    title: { id: "Bahasa", en: "Languages" },
+    items: [
+      { name: { id: "Bahasa Indonesia", en: "Indonesian" }, level: { id: "native", en: "native" } },
+      { name: { id: "Bahasa Inggris", en: "English" }, level: { id: "mahir", en: "advanced" } },
+      { name: { id: "Bahasa Prancis", en: "French" }, level: { id: "dasar", en: "basic" } },
+      { name: { id: "Bahasa Mandarin", en: "Mandarin" }, level: { id: "dasar", en: "basic" } },
+    ],
+  },
+  {
     title: { id: "Software / Tools", en: "Software / Tools" },
     display: "chips",
+    wide: true,
     items: [
     { name: { id: "Visual Studio Code", en: "Visual Studio Code" }, level: { id: "harian", en: "daily" } },
     { name: { id: "Git & GitHub", en: "Git & GitHub" }, level: { id: "harian", en: "daily" } },
@@ -220,15 +231,6 @@ export const skillCategories: SkillCategory[] = [
     { name: { id: "Android Studio", en: "Android Studio" }, level: { id: "menengah", en: "intermediate" } },
     { name: { id: "Microsoft Office 365", en: "Microsoft Office 365" }, level: { id: "harian", en: "daily" } },
     { name: { id: "Google Workspace", en: "Google Workspace" }, level: { id: "harian", en: "daily" } },
-    ],
-  },
-  {
-    title: { id: "Bahasa", en: "Languages" },
-    items: [
-      { name: { id: "Bahasa Indonesia", en: "Indonesian" }, level: { id: "native", en: "native" } },
-      { name: { id: "Bahasa Inggris", en: "English" }, level: { id: "mahir", en: "advanced" } },
-      { name: { id: "Bahasa Prancis", en: "French" }, level: { id: "dasar", en: "basic" } },
-      { name: { id: "Bahasa Mandarin", en: "Mandarin" }, level: { id: "dasar", en: "basic" } },
     ],
   },
 ];

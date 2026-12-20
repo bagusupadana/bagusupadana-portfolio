@@ -21,7 +21,7 @@ const body = DM_Sans({
 
 export const metadata: Metadata = {
   title: "bagusupadana-portfolio",
-  description: profile.bio.id,
+  description: profile.bio.en,
 };
 
 export const viewport: Viewport = {
@@ -40,7 +40,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="id"
+      lang="en"
       suppressHydrationWarning
       className={`${display.variable} ${body.variable}`}
     >

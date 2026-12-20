@@ -77,7 +77,7 @@ export function Projects() {
                   <span className="absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 font-label text-[0.7rem] font-semibold text-white backdrop-blur-sm">
                     {project.year}
                   </span>
-                  <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 font-label text-[0.72rem] font-semibold text-[#1b1a17]">
+                  <span className="absolute bottom-3 left-3 rounded-full bg-paper px-3 py-1 font-label text-[0.72rem] font-semibold text-ink shadow-sm transition-colors duration-300">
                     {project.category[lang]}
                   </span>
 

@@ -13,7 +13,13 @@ function levelScore(level: LocalizedText): 1 | 2 | 3 {
   return 3; // strong, daily, advanced
 }
 
-const icons: LucideIcon[] = [Code, Users, Terminal, Wrench, Languages];
+const icons: Record<string, LucideIcon> = {
+  "Technical Skill": Code,
+  "Soft Skill": Users,
+  "Programming Languages": Terminal,
+  Languages: Languages,
+  "Software / Tools": Wrench,
+};
 
 function Meter({ score, size = "md" }: { score: number; size?: "sm" | "md" }) {
   return (
@@ -73,16 +79,21 @@ export function Skills() {
         </div>
       </Reveal>
 
-      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2 lg:gap-6">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
         {skillCategories.map((category, i) => {
-          const Icon = icons[i % icons.length];
+          const Icon = icons[category.title.en] ?? Code;
           const items = [...category.items].sort(
             (a, b) => levelScore(b.level) - levelScore(a.level)
           );
 
           return (
-            <Reveal key={category.title.id} variant="up" delay={(i % 2) * 120}>
-              <div className="group rounded-2xl border border-line bg-paper p-5 transition-all duration-300 hover:border-line-strong hover:shadow-[0_18px_40px_-28px_rgba(0,0,0,0.45)] sm:p-7">
+            <Reveal
+              key={category.title.id}
+              variant="up"
+              delay={(i % 2) * 120}
+              className={`h-full ${category.wide ? "lg:col-span-2" : ""}`}
+            >
+              <div className="group h-full rounded-2xl border border-line bg-paper p-5 transition-all duration-300 hover:border-line-strong hover:shadow-[0_18px_40px_-28px_rgba(0,0,0,0.45)] sm:p-7">
                 <div className="mb-5 flex items-center gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-accent transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 [background-color:color-mix(in_srgb,var(--accent)_12%,transparent)]">
                     <Icon size={19} strokeWidth={2} />

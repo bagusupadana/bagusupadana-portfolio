@@ -142,7 +142,7 @@ export function ProjectModal({
 
               <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
                 <Stagger index={0} className="mb-3 flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-white/90 px-3 py-1 font-label text-[0.72rem] font-semibold text-[#1b1a17]">
+                  <span className="rounded-full bg-paper px-3 py-1 font-label text-[0.72rem] font-semibold text-ink shadow-sm transition-colors duration-300">
                     {shown.category[lang]}
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 font-label text-[0.72rem] font-semibold text-white backdrop-blur-md">
