@@ -5,7 +5,6 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/context/language-context";
 import { profile } from "@/lib/data";
 
-// Plus Jakarta Sans: modern, ramah, tetap profesional (dirancang desainer Indonesia)
 const display = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
@@ -13,7 +12,6 @@ const display = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-// DM Sans: nyaman dibaca untuk paragraf panjang
 const body = DM_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600"],

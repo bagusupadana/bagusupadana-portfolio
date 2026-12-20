@@ -14,7 +14,6 @@ import { ProjectItem } from "@/lib/data";
 
 const ANIM_MS = 320;
 
-/** A block that rises in, staggered by `index`. */
 function Stagger({ index, children, className = "" }: { index: number; children: ReactNode; className?: string }) {
   return (
     <div
@@ -49,7 +48,6 @@ export function ProjectModal({
   const panelRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Keep the last project on screen while the close animation runs.
   const [shown, setShown] = useState<ProjectItem | null>(project);
   const [visible, setVisible] = useState(false);
 
@@ -70,7 +68,6 @@ export function ProjectModal({
     onNavigate(projects[(index + step + projects.length) % projects.length]);
   };
 
-  // Keyboard: Esc closes, ← / → switch project. Lock page scroll while open.
   const goRef = useRef(go);
   goRef.current = go;
   const closeRef = useRef(onClose);
@@ -94,7 +91,6 @@ export function ProjectModal({
     };
   }, [isOpen]);
 
-  // Back to the top when switching to another project.
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0 });
   }, [shown]);
@@ -121,7 +117,6 @@ export function ProjectModal({
             : "translate-y-10 opacity-0 sm:translate-y-4 sm:scale-95"
         }`}
       >
-        {/* Close */}
         <button
           type="button"
           onClick={onClose}
@@ -131,13 +126,10 @@ export function ProjectModal({
           <X size={18} />
         </button>
 
-        {/* Mobile drag handle (visual cue for the bottom sheet) */}
         <span aria-hidden className="absolute left-1/2 top-2 z-20 h-1 w-10 -translate-x-1/2 rounded-full bg-white/70 sm:hidden" />
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain">
-          {/* key re-mounts the content so it animates in again on navigation */}
           <div key={shown.title.id}>
-            {/* Hero image with title overlaid */}
             <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:aspect-[2/1]">
               <Image
                 src={shown.image}
@@ -170,7 +162,6 @@ export function ProjectModal({
             </div>
 
             <div className="flex flex-col gap-5 p-5 sm:gap-6 sm:p-8">
-              {/* Role first: it's what recruiters look for */}
               <Stagger index={2} className="border-l-2 border-accent pl-4">
                 <p className="font-label text-[0.72rem] font-bold uppercase tracking-[0.08em] text-graphite">
                   {t.project.role}
@@ -183,7 +174,6 @@ export function ProjectModal({
                 </p>
               </Stagger>
 
-              {/* Background + goal */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Stagger index={3} className="rounded-2xl border border-line bg-paper p-4 transition-colors hover:border-line-strong sm:p-5">
                   <SectionLabel>{t.project.background}</SectionLabel>
@@ -195,7 +185,6 @@ export function ProjectModal({
                 </Stagger>
               </div>
 
-              {/* Tools */}
               <Stagger index={5}>
                 <SectionLabel>{t.project.tools}</SectionLabel>
                 <ul className="flex flex-wrap gap-2">
@@ -210,7 +199,6 @@ export function ProjectModal({
                 </ul>
               </Stagger>
 
-              {/* Result */}
               <Stagger
                 index={6}
                 className="rounded-2xl border border-line bg-paper p-4 sm:p-5"
@@ -236,7 +224,6 @@ export function ProjectModal({
           </div>
         </div>
 
-        {/* Footer: switch between projects */}
         {projects.length > 1 && (
           <div className="flex items-center justify-between gap-3 border-t border-line bg-paper px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6">
             <button

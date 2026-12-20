@@ -15,16 +15,11 @@ function canAnimate() {
   );
 }
 
-/** Soft cross-fade of the whole page while `update` runs (used for language). */
 export function crossFade(update: () => void) {
   if (!canAnimate()) return update();
   (document as DocWithVT).startViewTransition!(() => flushSync(update));
 }
 
-/**
- * Reveal the new theme as a circle growing out of the clicked button.
- * `update` must apply the theme to the DOM synchronously.
- */
 export function circularReveal(
   update: () => void,
   origin: { x: number; y: number }

@@ -3,10 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/context/language-context";
 
-/**
- * Desktop-only page indicator: a dot per section on the right edge
- * plus a reading-progress bar along the top of the viewport.
- */
 export function SectionNav() {
   const { t } = useLanguage();
   const [active, setActive] = useState("profile");
@@ -19,7 +15,6 @@ export function SectionNav() {
     { id: "contact", label: t.nav.contact },
   ];
 
-  // Track which section sits in the middle of the screen.
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -36,7 +31,6 @@ export function SectionNav() {
     return () => observer.disconnect();
   }, []);
 
-  // Progress bar, updated once per frame while scrolling.
   useEffect(() => {
     let frame = 0;
     const update = () => {

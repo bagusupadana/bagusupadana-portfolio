@@ -25,8 +25,6 @@ export const dictionary = {
       aboutTitle: "Tujuan Karier",
       contactIdx: "",
       contactTitle: "Hubungi Saya",
-      projectsSubtitle: "Proyek kuliah tahun 2025. Buka kartunya untuk melihat peran saya dan hasilnya.",
-      skillsSubtitle: "Urut dari yang paling saya kuasai.",
     },
     skillLevel: {
       strong: "Mahir",
@@ -101,8 +99,6 @@ export const dictionary = {
       aboutTitle: "Career Goal",
       contactIdx: "",
       contactTitle: "Get in Touch",
-      projectsSubtitle: "Coursework projects from 2025. Open a card to see my role and the outcome.",
-      skillsSubtitle: "Strongest first.",
     },
     skillLevel: {
       strong: "Advanced",

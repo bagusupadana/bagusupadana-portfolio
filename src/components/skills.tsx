@@ -6,7 +6,6 @@ import { useLanguage } from "@/context/language-context";
 import { skillCategories, LocalizedText } from "@/lib/data";
 import { Reveal } from "@/components/reveal";
 
-/** Map the free-text level in data.ts to a 1–3 score. */
 function levelScore(level: LocalizedText): 1 | 2 | 3 {
   const en = level.en.toLowerCase();
   if (en === "basic" || en === "elementary" || en === "beginner") return 1;
@@ -16,7 +15,6 @@ function levelScore(level: LocalizedText): 1 | 2 | 3 {
 
 const icons: LucideIcon[] = [Code, Users, Terminal, Wrench, Languages];
 
-/** Three segments that fill in when the card scrolls into view. */
 function Meter({ score, size = "md" }: { score: number; size?: "sm" | "md" }) {
   return (
     <span className="flex shrink-0 items-center gap-1" aria-hidden>
@@ -62,10 +60,8 @@ export function Skills() {
                 {t.section.skillsTitle}
               </h2>
             </div>
-            <p className="text-[0.95rem] text-graphite">{t.section.skillsSubtitle}</p>
           </div>
 
-          {/* Legend */}
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 font-label text-[0.75rem] font-semibold text-graphite">
             {[3, 2, 1].map((score) => (
               <li key={score} className="flex items-center gap-2">
@@ -80,7 +76,6 @@ export function Skills() {
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2 lg:gap-6">
         {skillCategories.map((category, i) => {
           const Icon = icons[i % icons.length];
-          // Strongest first so recruiters see the highlights immediately.
           const items = [...category.items].sort(
             (a, b) => levelScore(b.level) - levelScore(a.level)
           );

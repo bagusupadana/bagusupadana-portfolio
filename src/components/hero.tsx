@@ -47,9 +47,7 @@ export function Hero() {
       </Reveal>
 
       <div id="top" className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[1.35fr_0.85fr]">
-        {/* container query: the name below scales to this column's width */}
         <div className="[container-type:inline-size]">
-          {/* Name split in two lines: first three words, then the rest */}
           <h1 className="font-display text-[min(11cqw,6rem)] font-extrabold leading-[1.04] tracking-[-0.025em] [overflow-wrap:anywhere]">
             <Reveal as="span" variant="left" delay={160}>
               <span className="block">

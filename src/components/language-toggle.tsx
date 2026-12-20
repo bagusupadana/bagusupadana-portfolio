@@ -36,7 +36,6 @@ export function LanguageToggle() {
       onClick={() => crossFade(() => setLang(isIndonesian ? "en" : "id"))}
       className="group inline-flex h-10 items-center gap-2 rounded-full border border-line px-3 font-label text-xs font-semibold uppercase tracking-wider text-ink transition-all duration-300 hover:border-accent hover:text-accent active:scale-95"
     >
-      {/* Flag card that flips over in 3D */}
       <span className="relative h-[14px] w-5 [perspective:200px]">
         <span
           className={`absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.34,1.4,0.64,1)] [transform-style:preserve-3d] ${
@@ -52,7 +51,6 @@ export function LanguageToggle() {
         </span>
       </span>
 
-      {/* Code that rolls up/down like an odometer */}
       <span className="relative h-4 w-5 overflow-hidden leading-4">
         <span
           className={`absolute inset-x-0 top-0 flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${

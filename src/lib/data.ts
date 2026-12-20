@@ -10,9 +10,7 @@ export type ProjectItem = {
   summary: LocalizedText;
   background: LocalizedText;
   goal: LocalizedText;
-  /** Job title on the project, e.g. "Back-End Developer". */
   position: string;
-  /** What you did, in your own words. */
   role: LocalizedText;
   tools: string[];
   result: LocalizedText;
@@ -22,7 +20,6 @@ export type ProjectItem = {
 
 export type SkillCategory = {
   title: LocalizedText;
-  /** "list" shows a row with a level meter, "chips" shows compact tags. */
   display?: "list" | "chips";
   items: { name: LocalizedText; level: LocalizedText }[];
 };

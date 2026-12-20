@@ -25,8 +25,6 @@ export function ThemeToggle() {
 
     circularReveal(
       () => {
-        // Apply the class right away so the transition snapshot sees the
-        // new theme; next-themes then persists it and stays in sync.
         const root = document.documentElement;
         root.classList.toggle("dark", next === "dark");
         root.classList.toggle("light", next === "light");
@@ -44,7 +42,6 @@ export function ThemeToggle() {
       onClick={handleClick}
       className="group relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-line text-ink transition-all duration-300 hover:border-accent hover:text-accent active:scale-90"
     >
-      {/* Sun and moon are stacked; the inactive one spins and shrinks away */}
       <Sun
         size={17}
         className={`absolute transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-45 ${

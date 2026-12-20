@@ -16,9 +16,6 @@ import {
 } from "react-icons/fa";
 import { ArrowUpRight } from "lucide-react";
 
-/** Brand icon + colour for each contact channel. `bg` may be a gradient. */
-// color: icon colour at rest; bg: tile fill on hover (may be a gradient);
-// fg: icon colour on hover (defaults to white).
 const brands: Record<
   string,
   { icon: IconType; color: string; bg?: string; fg?: string }
@@ -26,7 +23,6 @@ const brands: Record<
   email: { icon: SiGmail, color: "#EA4335" },
   whatsapp: { icon: FaWhatsapp, color: "#25D366" },
   linkedin: { icon: FaLinkedinIn, color: "#0A66C2" },
-  // GitHub is black/white: invert against the theme so it stays visible.
   github: { icon: FaGithub, color: "var(--ink)", bg: "var(--ink)", fg: "var(--bg)" },
   instagram: {
     icon: FaInstagram,
@@ -39,7 +35,6 @@ const brands: Record<
 export function Contact() {
   const { lang, t } = useLanguage();
 
- 
 const links = [
   {
     id: "email",
@@ -140,7 +135,6 @@ const links = [
                 }
                 className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-line bg-paper p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[color:var(--brand)] hover:shadow-[0_16px_36px_-24px_var(--brand)] sm:p-5"
               >
-                {/* brand-coloured icon tile: outlined, fills with the brand on hover */}
                 <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line text-[1.35rem] text-[color:var(--brand)] transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:border-transparent group-hover:text-[color:var(--brand-fg)]">
                   <span
                     aria-hidden

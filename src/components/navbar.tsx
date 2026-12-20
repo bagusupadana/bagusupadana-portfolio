@@ -38,7 +38,6 @@ export function Navbar() {
     { href: "#contact", label: t.nav.contact },
   ];
 
-  // Close the mobile menu on Escape or when the viewport grows to desktop.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -52,7 +51,6 @@ export function Navbar() {
     };
   }, [open]);
 
-  // Prevent the page behind from scrolling while the menu is open.
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -68,7 +66,6 @@ export function Navbar() {
 
   return (
     <>
-    {/* Dimmed, blurred backdrop behind the mobile menu; tap to close */}
     <div
       aria-hidden
       onClick={() => setOpen(false)}
@@ -86,7 +83,6 @@ export function Navbar() {
           Bagus Upadana<span className="text-accent">.</span>
         </a>
 
-        {/* Desktop */}
         <nav className="hidden items-center gap-7 lg:flex">
           {links.map((link) => (
             <a
@@ -103,7 +99,6 @@ export function Navbar() {
             download
             className="group relative inline-flex h-9 items-center gap-2 overflow-hidden rounded-full border border-accent px-4 font-label text-[0.78rem] font-semibold text-accent transition-all duration-300 hover:-translate-y-0.5 hover:text-white hover:shadow-[0_6px_20px_-6px_var(--accent)] active:translate-y-0"
           >
-            {/* background fill that slides in from the left on hover */}
             <span
               aria-hidden
               className="absolute inset-0 -translate-x-full bg-accent transition-transform duration-300 ease-out group-hover:translate-x-0"
@@ -120,7 +115,6 @@ export function Navbar() {
           </div>
         </nav>
 
-        {/* Mobile / tablet */}
         <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
@@ -135,7 +129,6 @@ export function Navbar() {
                 : "border-line text-ink hover:bg-paper"
             }`}
           >
-            {/* three bars that morph into an X */}
             <span aria-hidden className="relative block h-3 w-4">
               <span
                 className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-all duration-300 ${
@@ -157,7 +150,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile dropdown panel */}
       <div
         id="mobile-menu"
         className={`grid overflow-hidden border-line bg-bg transition-[grid-template-rows,border,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
@@ -169,8 +161,6 @@ export function Navbar() {
         <div className="min-h-0" inert={!open}>
           <nav className="mx-auto flex max-w-wrap flex-col px-5 pb-6 pt-2 sm:px-8">
             {links.map((link, i) => (
-              // Wrapper carries the staggered entrance; the link inside
-              // handles hover so hover isn't slowed by the entrance delay.
               <div
                 key={link.href}
                 style={{ transitionDelay: open ? `${120 + i * 70}ms` : "0ms" }}
@@ -183,12 +173,10 @@ export function Navbar() {
                   onClick={() => setOpen(false)}
                   className="group relative -mx-3 flex items-center justify-between overflow-hidden rounded-lg px-3 py-4 font-display text-[1.15rem] font-bold tracking-tight text-ink"
                 >
-                  {/* background that sweeps in from the left */}
                   <span
                     aria-hidden
                     className="absolute inset-0 origin-left scale-x-0 bg-paper transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100"
                   />
-                  {/* accent bar on the left edge */}
                   <span
                     aria-hidden
                     className="absolute left-0 top-1/2 h-0 w-[3px] -translate-y-1/2 rounded-full bg-accent transition-all duration-300 group-hover:h-3/5 group-focus-visible:h-3/5 group-active:h-3/5"

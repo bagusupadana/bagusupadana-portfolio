@@ -10,7 +10,6 @@ import { ProjectModal } from "@/components/project-modal";
 
 const MAX_TOOLS = 4;
 
-/** Tilt the card toward the cursor and move the spotlight with it (mouse only). */
 function handleTilt(event: PointerEvent<HTMLElement>) {
   if (event.pointerType !== "mouse") return;
   const el = event.currentTarget;
@@ -46,9 +45,6 @@ export function Projects() {
                 {t.section.projectsTitle}
               </h2>
             </div>
-            <p className="max-w-[60ch] text-[0.95rem] text-graphite">
-              {t.section.projectsSubtitle}
-            </p>
           </div>
         </div>
       </Reveal>
@@ -66,10 +62,8 @@ export function Projects() {
                 onPointerLeave={resetTilt}
                 className="tilt-card group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-paper text-left hover:border-accent hover:shadow-[0_30px_60px_-30px_var(--accent)] focus-visible:border-accent"
               >
-                {/* cursor-following spotlight */}
                 <span aria-hidden className="tilt-spotlight pointer-events-none absolute inset-0 z-10" />
 
-                {/* Image with overlays */}
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
                     src={project.image}
@@ -94,7 +88,6 @@ export function Projects() {
                     {project.title[lang]}
                   </h3>
 
-                  {/* Role: what recruiters look for first */}
                   <p className="mb-3 inline-flex items-center gap-2 font-label text-[0.8rem] font-semibold text-accent">
                     <Briefcase size={14} strokeWidth={2.2} />
                     {project.position}

@@ -13,11 +13,8 @@ export function Reveal({
 }: {
   children: ReactNode;
   className?: string;
-  /** Direction / style of the entrance animation. */
   variant?: RevealVariant;
-  /** Delay in ms, used to stagger items in a list. */
   delay?: number;
-  /** Use "span" inside phrasing elements such as headings. */
   as?: "div" | "span";
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -34,8 +31,6 @@ export function Reveal({
       return;
     }
 
-    // Replays every time the element enters the viewport again,
-    // so each "page" animates in whenever you land on it.
     const observer = new IntersectionObserver(
       ([entry]) => {
         entry.target.classList.toggle("in-view", entry.isIntersecting);
