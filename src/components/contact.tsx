@@ -57,11 +57,11 @@ const links = [
   return (
     <section
       id="contact"
-      className="mx-auto max-w-wrap border-t border-line px-5 py-16 sm:px-8 sm:py-24"
+      className="snap-page mx-auto max-w-wrap border-t border-line px-5 py-16 sm:px-8 sm:py-24"
     >
-      <Reveal>
+      <Reveal variant="left">
         <div className="mb-9 flex flex-wrap items-baseline gap-4 border-b border-line pb-7 sm:mb-14 sm:pb-11">
-          <span className="font-mono text-[0.78rem] tracking-[0.1em] text-accent">
+          <span className="font-label text-[0.78rem] tracking-[0.1em] text-accent empty:hidden">
             {t.section.contactIdx}
           </span>
           <h2 className="font-display text-[1.7rem] font-bold tracking-tight sm:text-[2.4rem]">
@@ -70,10 +70,10 @@ const links = [
         </div>
       </Reveal>
 
-      <Reveal>
+      <Reveal variant="right" delay={100}>
         <a
           href={`mailto:${profile.email}`}
-          className="group mt-9 inline-block font-display text-[2.4rem] font-bold leading-[0.95] tracking-[-0.03em] sm:mt-12 sm:text-[5rem]"
+          className="group mt-9 inline-block font-display text-[clamp(2rem,10vw,2.4rem)] font-bold leading-[0.95] tracking-[-0.03em] sm:mt-12 sm:text-[5rem]"
         >
           {t.contact.cta.split("\n").map((line, i) => (
             <span key={i} className="block">
@@ -89,7 +89,7 @@ const links = [
         </a>
       </Reveal>
 
-      <Reveal>
+      <Reveal variant="scale" delay={150}>
         <div className="mt-12 grid grid-cols-1 gap-px border border-line bg-line sm:mt-16 sm:grid-cols-3">
           {links.map((link) => (
             <a
@@ -99,10 +99,10 @@ const links = [
               rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
               className="flex flex-col gap-2 bg-bg p-5 transition-colors hover:bg-paper sm:p-6"
             >
-              <span className="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-graphite">
+              <span className="font-label text-[0.7rem] uppercase tracking-[0.1em] text-graphite">
                 {link.label}
               </span>
-              <span className="font-display text-[1rem] font-semibold">
+              <span className="font-display text-[1rem] font-semibold [overflow-wrap:anywhere]">
                 {link.value}
               </span>
             </a>
@@ -110,7 +110,7 @@ const links = [
         </div>
       </Reveal>
 
-      <Reveal>
+      <Reveal variant="up" delay={200}>
         <div className="mx-auto mt-12 max-w-2xl border-t border-line pt-12 sm:mt-16">
           <ContactForm />
         </div>

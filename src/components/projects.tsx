@@ -12,10 +12,10 @@ export function Projects() {
   const [active, setActive] = useState<ProjectItem | null>(null);
 
   return (
-    <section id="projects" className="mx-auto max-w-wrap px-5 py-16 sm:px-8 sm:py-24">
-      <Reveal>
+    <section id="projects" className="snap-page mx-auto max-w-wrap px-5 py-16 sm:px-8 sm:py-24">
+      <Reveal variant="left">
         <div className="mb-9 flex flex-wrap items-baseline gap-4 border-b border-line pb-7 sm:mb-14 sm:pb-11">
-          <span className="font-mono text-[0.78rem] tracking-[0.1em] text-accent">
+          <span className="font-label text-[0.78rem] tracking-[0.1em] text-accent empty:hidden">
             {t.section.projectsIdx}
           </span>
           <h2 className="mt-2 font-display text-[1.7rem] font-bold tracking-tight sm:text-[2.4rem]">
@@ -25,8 +25,8 @@ export function Projects() {
       </Reveal>
 
       <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
-        {projects.map((project) => (
-          <Reveal key={project.title.id}>
+        {projects.map((project, i) => (
+          <Reveal key={project.title.id} variant="scale" delay={(i % 3) * 110}>
             <button
               type="button"
               onClick={() => setActive(project)}
@@ -42,12 +42,12 @@ export function Projects() {
                 />
               </div>
 
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <div className="mb-3 flex flex-wrap items-center gap-3">
-                  <span className="font-mono text-[0.74rem] tracking-[0.1em] text-graphite">
+                  <span className="font-label text-[0.74rem] tracking-[0.1em] text-graphite">
                     {project.year}
                   </span>
-                  <span className="rounded-sm border border-line-strong px-2 py-1 font-mono text-[0.68rem] uppercase tracking-[0.08em]">
+                  <span className="rounded-sm border border-line-strong px-2 py-1 font-label text-[0.68rem] uppercase tracking-[0.08em]">
                     {project.category[lang]}
                   </span>
                 </div>
@@ -60,7 +60,7 @@ export function Projects() {
                   {project.summary[lang]}
                 </p>
 
-                <span className="mt-auto inline-flex items-center gap-2 font-mono text-[0.74rem] uppercase tracking-[0.08em] text-accent">
+                <span className="mt-auto inline-flex items-center gap-2 font-label text-[0.74rem] uppercase tracking-[0.08em] text-accent">
                   {t.project.viewDetail}
                   <span
                     aria-hidden="true"

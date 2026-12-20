@@ -17,9 +17,10 @@ const config: Config = {
         "accent-2": "var(--accent-2)",
       },
       fontFamily: {
-        display: ["var(--font-display)", "Arial Narrow", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        label: ["var(--font-display)", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "monospace"],
       },
       maxWidth: {
         wrap: "1240px",

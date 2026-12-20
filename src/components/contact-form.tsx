@@ -55,7 +55,7 @@ export function ContactForm() {
           value={name}
           onChange={(event) => setName(event.target.value)}
           placeholder={t.form.namePlaceholder}
-          className="w-full rounded-sm border border-line bg-paper px-4 py-3 text-[0.98rem] text-ink placeholder:text-graphite/70 focus:border-accent"
+          className="w-full rounded-sm border border-line bg-paper px-4 py-3 text-base text-ink placeholder:text-graphite/70 focus:border-accent"
         />
       </div>
 
@@ -70,7 +70,7 @@ export function ContactForm() {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder={t.form.emailPlaceholder}
-          className="w-full rounded-sm border border-line bg-paper px-4 py-3 text-[0.98rem] text-ink placeholder:text-graphite/70 focus:border-accent"
+          className="w-full rounded-sm border border-line bg-paper px-4 py-3 text-base text-ink placeholder:text-graphite/70 focus:border-accent"
         />
       </div>
 
@@ -85,7 +85,7 @@ export function ContactForm() {
           value={subject}
           onChange={(event) => setSubject(event.target.value)}
           placeholder={t.form.subjectPlaceholder}
-          className="w-full rounded-sm border border-line bg-paper px-4 py-3 text-[0.98rem] text-ink placeholder:text-graphite/70 focus:border-accent"
+          className="w-full rounded-sm border border-line bg-paper px-4 py-3 text-base text-ink placeholder:text-graphite/70 focus:border-accent"
         />
       </div>
 
@@ -100,7 +100,7 @@ export function ContactForm() {
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           placeholder={t.form.messagePlaceholder}
-          className="w-full resize-y rounded-sm border border-line bg-paper px-4 py-3 text-[0.98rem] text-ink placeholder:text-graphite/70 focus:border-accent"
+          className="w-full resize-y rounded-sm border border-line bg-paper px-4 py-3 text-base text-ink placeholder:text-graphite/70 focus:border-accent"
         />
       </div>
 
@@ -108,7 +108,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center gap-2 rounded-sm bg-ink px-6 py-3 font-mono text-[0.78rem] uppercase tracking-[0.06em] text-bg transition-all hover:bg-accent disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-sm bg-ink px-6 py-3 font-label text-[0.78rem] uppercase tracking-[0.06em] text-bg transition-all hover:bg-accent disabled:opacity-60"
         >
           {status === "sending" ? t.form.sending : t.form.submit}
         </button>

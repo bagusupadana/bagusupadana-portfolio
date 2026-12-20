@@ -8,9 +8,9 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line py-8">
+    <footer className="snap-end border-t border-line py-8">
       <div className="mx-auto flex max-w-wrap flex-wrap items-center justify-between gap-3 px-5 sm:px-8">
-        <span className="font-mono text-[0.72rem] tracking-[0.06em] text-graphite">
+        <span className="font-label text-[0.72rem] tracking-[0.06em] text-graphite">
           © {year} Bagus Upadana 
         </span>
       </div>

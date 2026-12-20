@@ -1,15 +1,26 @@
 "use client";
 
-import { useEffect, useRef, ReactNode } from "react";
+import { useEffect, useRef, ReactNode, CSSProperties, Ref } from "react";
+
+export type RevealVariant = "up" | "left" | "right" | "scale" | "blur";
 
 export function Reveal({
   children,
   className = "",
+  variant = "up",
+  delay = 0,
+  as: Tag = "div",
 }: {
   children: ReactNode;
   className?: string;
+  /** Direction / style of the entrance animation. */
+  variant?: RevealVariant;
+  /** Delay in ms, used to stagger items in a list. */
+  delay?: number;
+  /** Use "span" inside phrasing elements such as headings. */
+  as?: "div" | "span";
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const node = ref.current;
@@ -23,16 +34,13 @@ export function Reveal({
       return;
     }
 
+    // Replays every time the element enters the viewport again,
+    // so each "page" animates in whenever you land on it.
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        });
+      ([entry]) => {
+        entry.target.classList.toggle("in-view", entry.isIntersecting);
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
     );
 
     observer.observe(node);
@@ -40,8 +48,13 @@ export function Reveal({
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${className}`}>
+    <Tag
+      ref={ref as Ref<HTMLDivElement & HTMLSpanElement>}
+      data-variant={variant}
+      style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
+      className={`reveal ${Tag === "span" ? "block" : ""} ${className}`}
+    >
       {children}
-    </div>
+    </Tag>
   );
 }

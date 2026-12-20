@@ -31,66 +31,82 @@ export function Hero() {
   }, [words.length]);
 
   return (
-    <section id="profile" className="mx-auto max-w-wrap px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16">
-      <div id="top" className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.3fr_0.9fr]">
-  <div>
-    <div className="mb-3 flex flex-wrap items-baseline gap-3">
-  <span className="font-mono text-[0.78rem] tracking-[0.1em] text-accent">
-    {t.section.profileIdx}
-  </span>
-  <h2 className="font-display text-[1.7rem] font-bold tracking-tight sm:text-[2.4rem]">
-    {t.section.profileTitle}
-  </h2>
-</div>
-
-    <span className="mb-7 inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-graphite sm:mb-10">
-            <span className="h-2 w-2 animate-pulse2 rounded-full bg-accent" />
-            {profile.availability[lang]} — {profile.location}
+    <section
+      id="profile"
+      className="snap-page relative mx-auto max-w-wrap px-5 pb-14 pt-10 sm:px-8 sm:pb-16 sm:pt-12 lg:py-12"
+    >
+      <Reveal variant="blur">
+        <div className="mb-9 flex flex-wrap items-baseline gap-4 border-b border-line pb-7 sm:mb-14 sm:pb-11">
+          <span className="font-label text-[0.78rem] tracking-[0.1em] text-accent empty:hidden">
+            {t.section.profileIdx}
           </span>
+          <h2 className="font-display text-[1.7rem] font-bold tracking-tight sm:text-[2.4rem]">
+            {t.section.profileTitle}
+          </h2>
+        </div>
+      </Reveal>
 
-          <h1 className="font-display text-[3.2rem] font-extrabold leading-[0.92] tracking-[-0.03em] sm:text-[5.2rem] lg:text-[6.4rem]">
-            {profile.name}
+      <div id="top" className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[1.35fr_0.85fr]">
+        {/* container query: the name below scales to this column's width */}
+        <div className="[container-type:inline-size]">
+          {/* Name split in two lines: first three words, then the rest */}
+          <h1 className="font-display text-[min(11cqw,6rem)] font-extrabold leading-[1.04] tracking-[-0.025em] [overflow-wrap:anywhere]">
+            <Reveal as="span" variant="left" delay={160}>
+              <span className="block">
+                {profile.name.split(" ").slice(0, 3).join(" ")}
+              </span>
+            </Reveal>
+            <Reveal as="span" variant="left" delay={260}>
+              <span className="block">
+                {profile.name.split(" ").slice(3).join(" ")}
+              </span>
+            </Reveal>
           </h1>
 
-          <div className="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-[1.6rem] font-semibold tracking-tight sm:mt-9 sm:text-[2.3rem]">
-            <span className="text-graphite">{t.hero.lead}</span>
-            <span className="font-mono text-[0.7em] font-normal text-line-strong">
-              [
-            </span>
-            <span
-              className={`inline-block text-accent transition-transform duration-300 ${
-                phase === "exit"
-                  ? "cycle-exit"
-                  : phase === "enter"
-                  ? "cycle-enter"
-                  : ""
-              }`}
-            >
-              {words[index]}
-            </span>
-            <span className="font-mono text-[0.7em] font-normal text-line-strong">
-              ]
-            </span>
-          </div>
+          <Reveal variant="up" delay={360}>
+            <div className="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-[1.6rem] font-semibold tracking-tight sm:mt-9 sm:text-[2.3rem]">
+              <span className="text-graphite">{t.hero.lead}</span>
+              <span className="font-label text-[0.7em] font-normal text-line-strong">
+                [
+              </span>
+              <span
+                className={`inline-block text-accent transition-transform duration-300 ${
+                  phase === "exit"
+                    ? "cycle-exit"
+                    : phase === "enter"
+                    ? "cycle-enter"
+                    : ""
+                }`}
+              >
+                {words[index]}
+              </span>
+              <span className="font-label text-[0.7em] font-normal text-line-strong">
+                ]
+              </span>
+            </div>
+          </Reveal>
 
-          <p className="mt-7 max-w-[54ch] text-[1.02rem] leading-relaxed text-graphite text-justify sm:mt-9 sm:text-[1.18rem]">
-  {profile.bio[lang]}
-</p>
+          <Reveal variant="up" delay={460}>
+            <p className="mt-7 max-w-[54ch] text-left text-[1.02rem] leading-relaxed text-graphite sm:mt-9 sm:text-justify sm:text-[1.18rem]">
+              {profile.bio[lang]}
+            </p>
+          </Reveal>
         </div>
 
-        <Reveal>
-          <div className="relative mx-auto aspect-square w-full max-w-[360px] overflow-hidden rounded-sm border border-line bg-paper">
+        <Reveal variant="scale" delay={250}>
+          <div className="relative mx-auto aspect-square w-full max-w-[280px] overflow-hidden rounded-sm border border-line bg-paper sm:max-w-[360px]">
             <Image
               src={profile.photo}
               alt={profile.name}
               fill
               priority
               sizes="(max-width: 1024px) 80vw, 360px"
-              className="object-cover grayscale transition-all duration-500 hover:grayscale-0"
+              className="object-cover grayscale transition-all duration-500 hover:scale-105 hover:grayscale-0"
             />
           </div>
         </Reveal>
       </div>
+
     </section>
   );
 }

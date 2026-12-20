@@ -34,6 +34,34 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* keep section headings from hiding under the sticky navbar */
+html {
+  scroll-padding-top: 62px;
+}
+
+/* ---------- one section = one page (desktop) ---------- */
+@media (min-width: 1024px) {
+  .snap-page {
+    min-height: calc(100svh - 62px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    scroll-snap-align: start;
+  }
+  .snap-end {
+    scroll-snap-align: end;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -50,6 +78,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background-color: var(--bg);
   background-image: radial-gradient(var(--line) 1px, transparent 1px);
   background-size: 26px 26px;
@@ -69,15 +98,38 @@ body {
   border-radius: 2px;
 }
 
+/* ---------- entrance animations (see components/reveal.tsx) ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal[data-variant="up"] {
+  transform: translateY(44px);
+}
+.reveal[data-variant="left"] {
+  transform: translateX(-56px);
+}
+.reveal[data-variant="right"] {
+  transform: translateX(56px);
+}
+.reveal[data-variant="scale"] {
+  transform: scale(0.9) translateY(24px);
+}
+.reveal[data-variant="blur"] {
+  transform: translateY(18px);
+  filter: blur(12px);
 }
 
 .reveal.in-view {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 .cycle-exit {
@@ -88,4 +140,24 @@ body {
 .cycle-enter {
   transform: translateY(28%);
   opacity: 0;
+}
+
+/* ---------- theme & language switch (see lib/view-transition.ts) ---------- */
+/* language: quick, soft cross-fade of the whole page */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+/* theme: no cross-fade, the new theme grows as a circle instead */
+html.theme-transition::view-transition-old(root),
+html.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-transition::view-transition-new(root) {
+  z-index: 2;
+}
+html.theme-transition body {
+  transition: none;
 }
