@@ -14,8 +14,8 @@ function levelScore(level: LocalizedText): 1 | 2 | 3 {
 }
 
 const icons: Record<string, LucideIcon> = {
-  "Technical Skill": Code,
-  "Soft Skill": Users,
+  "Hard Skills": Code,
+  "Soft Skills": Users,
   "Programming Languages": Terminal,
   Languages: Languages,
   "Software / Tools": Wrench,
@@ -52,6 +52,11 @@ export function Skills() {
       : score === 2
       ? t.skillLevel.intermediate
       : t.skillLevel.basic;
+
+  const itemLabel = (level: LocalizedText) =>
+    level.en.toLowerCase() === "native"
+      ? t.skillLevel.native
+      : levelLabel(levelScore(level));
 
   return (
     <section id="skills" className="snap-page mx-auto max-w-wrap px-5 py-16 sm:px-8 sm:py-24">
@@ -101,9 +106,6 @@ export function Skills() {
                   <h3 className="font-display text-[1.15rem] font-bold tracking-tight">
                     {category.title[lang]}
                   </h3>
-                  <span className="ml-auto rounded-full border border-line px-2.5 py-0.5 font-label text-[0.7rem] font-semibold tabular-nums text-graphite">
-                    {items.length} {t.skillLevel.count}
-                  </span>
                 </div>
 
                 {category.display === "chips" ? (
@@ -113,7 +115,7 @@ export function Skills() {
                       return (
                         <li
                           key={item.name.id}
-                          title={`${item.name[lang]} — ${levelLabel(score)}`}
+                          title={`${item.name[lang]} · ${itemLabel(item.level)}`}
                           className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[0.86rem] transition-colors duration-200 hover:border-accent hover:text-accent ${
                             score === 3
                               ? "border-line-strong font-semibold text-ink"
@@ -122,7 +124,7 @@ export function Skills() {
                         >
                           {item.name[lang]}
                           <Meter score={score} size="sm" />
-                          <span className="sr-only">{levelLabel(score)}</span>
+                          <span className="sr-only">{itemLabel(item.level)}</span>
                         </li>
                       );
                     })}
@@ -141,10 +143,10 @@ export function Skills() {
                           </span>
                           <span className="flex items-center gap-3">
                             <span className="hidden w-[5.5rem] text-right font-label text-[0.72rem] text-graphite sm:inline">
-                              {levelLabel(score)}
+                              {itemLabel(item.level)}
                             </span>
                             <Meter score={score} />
-                            <span className="sr-only sm:hidden">{levelLabel(score)}</span>
+                            <span className="sr-only sm:hidden">{itemLabel(item.level)}</span>
                           </span>
                         </li>
                       );

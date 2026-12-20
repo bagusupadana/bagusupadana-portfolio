@@ -39,8 +39,8 @@ export const profile = {
   roles: ["pengembang", "desainer", "pelajar", "pemecah masalah"],
   rolesEn: ["developer", "designer", "learner", "problem solver"],
   bio: {
-    id: "Saya adalah mahasiswa Teknologi Informasi yang teliti dan memiliki minat besar terhadap teknologi serta inovasi digital, khususnya dalam pengembangan aplikasi web. Mampu menganalisis masalah dan bekerja sama dalam tim, serta memiliki kemauan untuk terus belajar dan beradaptasi dengan teknologi baru.",
-    en: "I'm a detail-oriented Information Technology student with a strong interest in technology and digital innovation, especially in web application development. Able to analyze problems and work collaboratively in team environments with a willingness to learn and adapt to new technologies.",
+    id: "Saya adalah mahasiswa Teknologi Informasi yang teliti dan tertarik pada teknologi digital, terutama pengembangan aplikasi web. Saya terbiasa menganalisis masalah, bisa bekerja dalam tim, dan senang mempelajari teknologi baru.",
+    en: "I'm a detail-oriented Information Technology student with a strong interest in digital technology, especially web application development. I like breaking down problems, I work well in a team, and I enjoy picking up new technologies.",
   } as LocalizedText,
   interests: {
     id: "Pengembangan web, administrasi server & jaringan, dan desain antarmuka (UI/UX).",
@@ -155,7 +155,7 @@ export const projects: ProjectItem[] = [
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: { id: "Technical Skill", en: "Technical Skill" },
+    title: { id: "Hard Skill", en: "Hard Skills" },
     items: [
       { name: { id: "Pengembangan Web", en: "Web Development" }, level: { id: "mahir", en: "strong" } },
       { name: { id: "Pengembangan Aplikasi", en: "Application Development" }, level: { id: "mahir", en: "strong" } },
@@ -163,14 +163,14 @@ export const skillCategories: SkillCategory[] = [
       { name: { id: "Manajemen Basis Data", en: "Database Management" }, level: { id: "mahir", en: "strong" } },
       { name: { id: "Administrasi Server & Jaringan", en: "Server & Network Administration" }, level: { id: "menengah", en: "intermediate" } },
       { name: { id: "Desain UI/UX", en: "UI/UX Design" }, level: { id: "mahir", en: "strong" } },
-      { name: { id: "Desain Sistem UI/UX", en: "UI/UX System Design" }, level: { id: "menengah", en: "intermediate" } },
-      { name: { id: "Analisis Kebutuhan", en: "Requirement Analysis" }, level: { id: "menengah", en: "intermediate" } },
+      { name: { id: "Design System", en: "Design Systems" }, level: { id: "menengah", en: "intermediate" } },
+      { name: { id: "Analisis Kebutuhan", en: "Requirements Analysis" }, level: { id: "menengah", en: "intermediate" } },
       { name: { id: "Pengumpulan Informasi", en: "Information Gathering" }, level: { id: "menengah", en: "intermediate" } },
-      { name: { id: "Analisis Bisnis Dasar", en: "Basic Business Analysis" }, level: { id: "dasar", en: "basic" } },
+      { name: { id: "Analisis Bisnis", en: "Business Analysis" }, level: { id: "dasar", en: "basic" } },
     ],
   },
   {
-    title: { id: "Soft Skill", en: "Soft Skill" },
+    title: { id: "Soft Skill", en: "Soft Skills" },
     items: [
       { name: { id: "Pemecahan Masalah", en: "Problem Solving" }, level: { id: "kuat", en: "strong" } },
       { name: { id: "Berpikir Analitis & Kritis", en: "Analytical & Critical Thinking" }, level: { id: "kuat", en: "strong" } },
@@ -178,7 +178,7 @@ export const skillCategories: SkillCategory[] = [
       { name: { id: "Kolaborasi Tim", en: "Team Collaboration" }, level: { id: "kuat", en: "strong" } },
       { name: { id: "Komunikasi & Presentasi", en: "Communication & Presentation" }, level: { id: "kuat", en: "strong" } },
       { name: { id: "Manajemen Waktu", en: "Time Management" }, level: { id: "kuat", en: "strong" } },
-      { name: { id: "Adaptabilitas", en: "Adaptability" }, level: { id: "kuat", en: "strong" } },
+      { name: { id: "Kemampuan Beradaptasi", en: "Adaptability" }, level: { id: "kuat", en: "strong" } },
     ],
   },
   {
@@ -200,7 +200,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: { id: "Bahasa", en: "Languages" },
     items: [
-      { name: { id: "Bahasa Indonesia", en: "Indonesian" }, level: { id: "native", en: "native" } },
+      { name: { id: "Bahasa Indonesia", en: "Indonesian" }, level: { id: "bahasa ibu", en: "native" } },
       { name: { id: "Bahasa Inggris", en: "English" }, level: { id: "mahir", en: "advanced" } },
       { name: { id: "Bahasa Prancis", en: "French" }, level: { id: "dasar", en: "basic" } },
       { name: { id: "Bahasa Mandarin", en: "Mandarin" }, level: { id: "dasar", en: "basic" } },
